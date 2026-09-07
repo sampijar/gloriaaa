@@ -99,7 +99,7 @@ img{ max-width: 100%; display: block; }
   to{ opacity: 1; transform: translateY(0); }
 }
 
-/* Floating memory photos over the horizon */
+/* Memory photos, orbiting the horizon like small dimmed moons */
 .hero-photos{
   position: absolute;
   inset: 0;
@@ -107,23 +107,55 @@ img{ max-width: 100%; display: block; }
   pointer-events: none;
 }
 
+/* Full-size invisible wrapper: rotating it around a horizon-anchored
+   transform-origin swings the photo inside along a circular path,
+   whatever its radius from that point happens to be. */
+.hero-photo-orbit{
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 52%;
+  animation: orbit-spin var(--duration, 46s) linear infinite;
+}
+.hero-photo-orbit[data-dir="reverse"]{ animation-direction: reverse; }
+
 .hero-photo{
   position: absolute;
+  opacity: 0;
+  animation: photo-in 1.4s ease forwards var(--delay, 0s);
+}
+
+/* The visible card: counters the orbit wrapper's spin on its own transform,
+   separate from .hero-photo's entrance animation above (so the two never
+   fight over the same transform property), and carries the frame styling
+   so the whole card — not just the image — stays upright while it orbits. */
+.hero-photo-spin{
   width: 68px;
   height: 68px;
   border-radius: 6px;
   overflow: hidden;
-  opacity: 0;
+  pointer-events: auto;
   box-shadow: 0 6px 24px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.06);
-  animation:
-    photo-in 1.4s ease forwards var(--delay, 0s),
-    photo-float 7s ease-in-out infinite var(--delay, 0s);
+  animation: orbit-counter var(--duration, 46s) linear infinite;
+}
+.hero-photo-orbit[data-dir="reverse"] .hero-photo-spin{ animation-direction: reverse; }
+
+.hero-photo-orbit.is-paused,
+.hero-photo-orbit.is-paused .hero-photo-spin{
+  animation-play-state: paused;
 }
 
 .hero-photo img{
   width: 100%;
   height: 100%;
   object-fit: cover;
+  filter: grayscale(0.85) brightness(0.55) saturate(0.7);
+  transition: filter 0.35s ease, transform 0.35s ease;
+}
+
+.hero-photo-spin:hover img,
+.hero-photo-spin:focus-visible img{
+  filter: none;
+  transform: scale(1.08);
 }
 
 @keyframes photo-in{
@@ -131,13 +163,11 @@ img{ max-width: 100%; display: block; }
   to{ opacity: 0.92; transform: translateY(0) scale(1); }
 }
 
-@keyframes photo-float{
-  0%, 100%{ transform: translateY(0); }
-  50%{ transform: translateY(-14px); }
-}
+@keyframes orbit-spin{ to{ transform: rotate(360deg); } }
+@keyframes orbit-counter{ to{ transform: rotate(-360deg); } }
 
 @media (max-width: 620px){
-  .hero-photo{ width: 46px; height: 46px; border-radius: 5px; }
+  .hero-photo-spin{ width: 46px; height: 46px; border-radius: 5px; }
 }
 
 .scroll-cue{
@@ -299,11 +329,12 @@ img{ max-width: 100%; display: block; }
 
 @media (prefers-reduced-motion: reduce){
   html{ scroll-behavior: auto; }
-  .hero-title, .hero-subtitle, .scroll-cue, .hero-photo{
+  .hero-title, .hero-subtitle, .scroll-cue, .hero-photo, .hero-photo-orbit, .hero-photo-spin{
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
   }
+  .hero-photo img{ filter: none !important; }
   .gallery-item:hover img{ transform: none; }
 }
 

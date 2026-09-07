@@ -20,17 +20,39 @@
   function placeHeroPhotos(urls) {
     const slots = HERO_SLOTS.slice(0, urls.length);
     slots.forEach((slot, i) => {
+      // Each photo gets its own full-size rotating wrapper, anchored at the
+      // horizon center. Rotating that wrapper carries the photo along a
+      // circle whose radius is simply its distance from that center —
+      // slower/faster and alternating directions so it reads as a small
+      // system of moons rather than a single spinning wheel.
+      const orbit = document.createElement('div');
+      orbit.className = 'hero-photo-orbit';
+      orbit.dataset.dir = i % 2 === 0 ? 'normal' : 'reverse';
+      orbit.style.setProperty('--duration', (34 + i * 6) + 's');
+
       const wrap = document.createElement('div');
       wrap.className = 'hero-photo';
       wrap.style.left = slot.x + '%';
       wrap.style.top = slot.y + '%';
       wrap.style.setProperty('--delay', (1.1 + i * 0.18) + 's');
+
+      const spin = document.createElement('div');
+      spin.className = 'hero-photo-spin';
+      spin.style.setProperty('--duration', (34 + i * 6) + 's');
+      // pointer-events is re-enabled on .hero-photo-spin (its parents opt
+      // out so the invisible hero-photos layer doesn't block hero clicks),
+      // so it's the element that actually receives hover.
+      spin.addEventListener('mouseenter', () => orbit.classList.add('is-paused'));
+      spin.addEventListener('mouseleave', () => orbit.classList.remove('is-paused'));
+
       const img = document.createElement('img');
       img.src = urls[i];
       img.alt = '';
       img.loading = 'lazy';
-      wrap.appendChild(img);
-      heroPhotosEl.appendChild(wrap);
+      spin.appendChild(img);
+      wrap.appendChild(spin);
+      orbit.appendChild(wrap);
+      heroPhotosEl.appendChild(orbit);
     });
   }
 
