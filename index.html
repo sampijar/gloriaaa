@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Untuk Gloria Ake Christianti</title>
+<meta name="description" content="Sebuah dunia kecil, untuk Gloria Ake Christianti.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <section class="hero" id="hero">
+    <canvas id="world"></canvas>
+
+    <div class="hero-copy">
+      <p class="hero-eyebrow" aria-hidden="true">&nbsp;</p>
+      <h1 class="hero-title">Hanya Untukmu,<br><span>Gloria Ake Christianti</span></h1>
+      <p class="hero-subtitle">Sebuah dunia kecil, dibuat khusus untuk menyimpan kita.</p>
+    </div>
+
+    <div class="hero-photos" id="heroPhotos" aria-hidden="true"></div>
+
+    <button class="scroll-cue" id="scrollCue" type="button" aria-label="Gulir ke bawah">
+      <span>Gulir untuk melihat kenangan</span>
+      <svg width="16" height="24" viewBox="0 0 16 24" fill="none">
+        <path d="M8 1V23M8 23L1 16M8 23L15 16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </section>
+
+  <section class="gallery-section" id="gallery-section">
+    <div class="section-inner">
+      <h2>Kenangan Kita</h2>
+      <p class="section-lede">Setiap foto punya cerita sendiri. Ini beberapa yang paling kusuka.</p>
+      <div class="gallery" id="gallery">
+        <p class="gallery-empty" id="galleryEmpty">Foto-foto kita akan muncul di sini, satu demi satu.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="note-section">
+    <div class="section-inner note-inner">
+      <p class="note-mark" aria-hidden="true">✦</p>
+      <p class="note-text">
+        Terima kasih sudah menjadi rumah paling nyaman yang pernah kutemukan.
+        Dunia ini kecil, tapi isinya cuma satu hal yang penting: kamu.
+      </p>
+      <p class="note-sign">— Samuel</p>
+    </div>
+  </section>
+
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Tutup">&times;</button>
+    <img id="lightboxImg" src="" alt="">
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/128/three.min.js"></script>
+  <script src="assets/js/world.js"></script>
+  <script src="assets/js/photos.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
