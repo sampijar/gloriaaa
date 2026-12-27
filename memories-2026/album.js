@@ -82,7 +82,7 @@ if (bab.length && !ada.length) tambah(sobek("#e8613c","bawah",34) + `<div class=
   <div class="abs month write" style="left:9cqw;bottom:11cqh;font-size:17cqw;line-height:.95">Kita mulai<br>ya.</div>`, 4200);
 bab.forEach((b, n) => { const s = ["bawah","kiri","atas","kanan"][n % 4];
   tambah(sobek(WARNA[n % 6], s, { kiri: 13, kanan: 13, atas: 21, bawah: 30 }[s])
-    + `<div class="abs month write" style="left:${s === "kiri" ? 18 : 8}cqw;top:9cqh;font-size:${b.judul.length > 16 ? 14.5 : b.judul.length > 12 || (b.judul.length > 9 && (s === "kiri" || s === "kanan")) ? 16 : 20}cqw">${esc(b.judul)}</div>`
+    + `<div class="abs month write" style="left:${s === "kiri" ? 18 : 8}cqw;top:9cqh;font-size:${b.judul.length > 16 ? 14.5 : b.judul.length > 11 || (b.judul.length > 9 && (s === "kiri" || s === "kanan")) ? 16 : 20}cqw">${esc(b.judul)}</div>`
     + SLOT[Math.min(4, b.foto.length)].map((q, i) => foto(b.foto[i].f, i, q, WARNA[(n + 2 + i) % 6], esc(b.foto[i].ket))).join(""), 4200 + b.foto.length * 900); });
 // 5b. foto tanpa tanggal di metadata: ditampilkan, tapi tanggalnya tidak dikarang
 for (let s = 0; s < sisa.length; s += 4) { const isi = sisa.slice(s, s + 4);
