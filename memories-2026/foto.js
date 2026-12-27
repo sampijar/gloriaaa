@@ -570,14 +570,6 @@ window.FOTO = [
  },
  {
   "file": "072.jpg",
-  "asal": "1000947556",
-  "tanggal": "",
-  "jam": "",
-  "l": 960,
-  "t": 1280
- },
- {
-  "file": "073.jpg",
   "asal": "1000947778",
   "tanggal": "",
   "jam": "",
@@ -585,7 +577,7 @@ window.FOTO = [
   "t": 1400
  },
  {
-  "file": "074.jpg",
+  "file": "073.jpg",
   "asal": "1000952403",
   "tanggal": "",
   "jam": "",
@@ -593,7 +585,7 @@ window.FOTO = [
   "t": 1400
  },
  {
-  "file": "075.jpg",
+  "file": "074.jpg",
   "asal": "1000952457",
   "tanggal": "",
   "jam": "",
@@ -601,7 +593,7 @@ window.FOTO = [
   "t": 1400
  },
  {
-  "file": "076.jpg",
+  "file": "075.jpg",
   "asal": "1000956887",
   "tanggal": "",
   "jam": "",
@@ -609,7 +601,7 @@ window.FOTO = [
   "t": 1400
  },
  {
-  "file": "077.jpg",
+  "file": "076.jpg",
   "asal": "1000956888",
   "tanggal": "",
   "jam": "",
@@ -617,15 +609,7 @@ window.FOTO = [
   "t": 1280
  },
  {
-  "file": "078.jpg",
-  "asal": "1000987584",
-  "tanggal": "",
-  "jam": "",
-  "l": 960,
-  "t": 1280
- },
- {
-  "file": "079.jpg",
+  "file": "077.jpg",
   "asal": "1000987585",
   "tanggal": "",
   "jam": "",
@@ -633,7 +617,7 @@ window.FOTO = [
   "t": 1280
  },
  {
-  "file": "080.jpg",
+  "file": "078.jpg",
   "asal": "1000987592",
   "tanggal": "",
   "jam": "",
@@ -641,7 +625,7 @@ window.FOTO = [
   "t": 854
  },
  {
-  "file": "081.jpg",
+  "file": "079.jpg",
   "asal": "1000988154",
   "tanggal": "",
   "jam": "",
@@ -649,7 +633,7 @@ window.FOTO = [
   "t": 788
  },
  {
-  "file": "082.jpg",
+  "file": "080.jpg",
   "asal": "1001004795",
   "tanggal": "",
   "jam": "",
@@ -657,7 +641,7 @@ window.FOTO = [
   "t": 1280
  },
  {
-  "file": "083.jpg",
+  "file": "081.jpg",
   "asal": "1001004809",
   "tanggal": "",
   "jam": "",
@@ -665,15 +649,7 @@ window.FOTO = [
   "t": 1050
  },
  {
-  "file": "084.jpg",
-  "asal": "1001004812",
-  "tanggal": "",
-  "jam": "",
-  "l": 960,
-  "t": 1280
- },
- {
-  "file": "085.jpg",
+  "file": "082.jpg",
   "asal": "1001004826",
   "tanggal": "",
   "jam": "",
@@ -681,7 +657,7 @@ window.FOTO = [
   "t": 1400
  },
  {
-  "file": "086.jpg",
+  "file": "083.jpg",
   "asal": "1001004830",
   "tanggal": "",
   "jam": "",
@@ -689,7 +665,7 @@ window.FOTO = [
   "t": 1400
  },
  {
-  "file": "087.jpg",
+  "file": "084.jpg",
   "asal": "1001004835",
   "tanggal": "",
   "jam": "",
@@ -697,7 +673,7 @@ window.FOTO = [
   "t": 1400
  },
  {
-  "file": "088.jpg",
+  "file": "085.jpg",
   "asal": "1001004838",
   "tanggal": "",
   "jam": "",
@@ -705,7 +681,7 @@ window.FOTO = [
   "t": 1400
  },
  {
-  "file": "089.jpg",
+  "file": "086.jpg",
   "asal": "1001004839",
   "tanggal": "",
   "jam": "",
@@ -713,7 +689,7 @@ window.FOTO = [
   "t": 788
  },
  {
-  "file": "090.jpg",
+  "file": "087.jpg",
   "asal": "1001009706",
   "tanggal": "",
   "jam": "",
@@ -721,7 +697,7 @@ window.FOTO = [
   "t": 1400
  },
  {
-  "file": "091.jpg",
+  "file": "088.jpg",
   "asal": "1001018118",
   "tanggal": "",
   "jam": "",
@@ -729,7 +705,7 @@ window.FOTO = [
   "t": 1400
  },
  {
-  "file": "092.jpg",
+  "file": "089.jpg",
   "asal": "1001021150",
   "tanggal": "",
   "jam": "",
@@ -737,7 +713,7 @@ window.FOTO = [
   "t": 1400
  },
  {
-  "file": "093.jpg",
+  "file": "090.jpg",
   "asal": "1001023856",
   "tanggal": "",
   "jam": "",
@@ -745,7 +721,7 @@ window.FOTO = [
   "t": 1400
  },
  {
-  "file": "094.jpg",
+  "file": "091.jpg",
   "asal": "1001026359",
   "tanggal": "",
   "jam": "",
@@ -753,7 +729,7 @@ window.FOTO = [
   "t": 1400
  },
  {
-  "file": "095.jpg",
+  "file": "092.jpg",
   "asal": "1001032296",
   "tanggal": "",
   "jam": "",
@@ -761,7 +737,7 @@ window.FOTO = [
   "t": 1400
  },
  {
-  "file": "096.jpg",
+  "file": "093.jpg",
   "asal": "1001035920",
   "tanggal": "",
   "jam": "",
@@ -769,7 +745,7 @@ window.FOTO = [
   "t": 1400
  },
  {
-  "file": "097.jpg",
+  "file": "094.jpg",
   "asal": "1001036313",
   "tanggal": "",
   "jam": "",
@@ -777,7 +753,7 @@ window.FOTO = [
   "t": 1400
  },
  {
-  "file": "098.jpg",
+  "file": "095.jpg",
   "asal": "1001039681",
   "tanggal": "",
   "jam": "",
@@ -785,7 +761,7 @@ window.FOTO = [
   "t": 1400
  },
  {
-  "file": "099.jpg",
+  "file": "096.jpg",
   "asal": "1001044540",
   "tanggal": "",
   "jam": "",
@@ -793,7 +769,7 @@ window.FOTO = [
   "t": 934
  },
  {
-  "file": "100.jpg",
+  "file": "097.jpg",
   "asal": "1001048138",
   "tanggal": "",
   "jam": "",
@@ -801,7 +777,7 @@ window.FOTO = [
   "t": 1399
  },
  {
-  "file": "101.jpg",
+  "file": "098.jpg",
   "asal": "1001048142",
   "tanggal": "",
   "jam": "",
@@ -809,7 +785,7 @@ window.FOTO = [
   "t": 1400
  },
  {
-  "file": "102.jpg",
+  "file": "099.jpg",
   "asal": "1001048143",
   "tanggal": "",
   "jam": "",
@@ -817,7 +793,7 @@ window.FOTO = [
   "t": 1400
  },
  {
-  "file": "103.jpg",
+  "file": "100.jpg",
   "asal": "1001048149",
   "tanggal": "",
   "jam": "",
@@ -825,7 +801,7 @@ window.FOTO = [
   "t": 1038
  },
  {
-  "file": "104.jpg",
+  "file": "101.jpg",
   "asal": "1001048624",
   "tanggal": "",
   "jam": "",
@@ -833,7 +809,7 @@ window.FOTO = [
   "t": 1400
  },
  {
-  "file": "105.jpg",
+  "file": "102.jpg",
   "asal": "1001049683",
   "tanggal": "",
   "jam": "",
@@ -841,7 +817,7 @@ window.FOTO = [
   "t": 1400
  },
  {
-  "file": "106.jpg",
+  "file": "103.jpg",
   "asal": "1001055021",
   "tanggal": "",
   "jam": "",
@@ -849,7 +825,7 @@ window.FOTO = [
   "t": 1400
  },
  {
-  "file": "107.jpg",
+  "file": "104.jpg",
   "asal": "1001055084",
   "tanggal": "",
   "jam": "",
@@ -857,7 +833,7 @@ window.FOTO = [
   "t": 1400
  },
  {
-  "file": "108.jpg",
+  "file": "105.jpg",
   "asal": "1001055219",
   "tanggal": "",
   "jam": "",
@@ -865,7 +841,7 @@ window.FOTO = [
   "t": 1400
  },
  {
-  "file": "109.jpg",
+  "file": "106.jpg",
   "asal": "1001055224",
   "tanggal": "",
   "jam": "",
@@ -873,7 +849,7 @@ window.FOTO = [
   "t": 1400
  },
  {
-  "file": "110.jpg",
+  "file": "107.jpg",
   "asal": "1001055230",
   "tanggal": "",
   "jam": "",
@@ -881,7 +857,7 @@ window.FOTO = [
   "t": 1400
  },
  {
-  "file": "111.jpg",
+  "file": "108.jpg",
   "asal": "1001059467",
   "tanggal": "",
   "jam": "",
@@ -889,7 +865,7 @@ window.FOTO = [
   "t": 1400
  },
  {
-  "file": "112.jpg",
+  "file": "109.jpg",
   "asal": "1001061165",
   "tanggal": "",
   "jam": "",
@@ -897,7 +873,7 @@ window.FOTO = [
   "t": 1400
  },
  {
-  "file": "113.jpg",
+  "file": "110.jpg",
   "asal": "1001063488",
   "tanggal": "",
   "jam": "",
@@ -905,7 +881,7 @@ window.FOTO = [
   "t": 1400
  },
  {
-  "file": "114.jpg",
+  "file": "111.jpg",
   "asal": "1001063489",
   "tanggal": "",
   "jam": "",
@@ -913,7 +889,7 @@ window.FOTO = [
   "t": 1400
  },
  {
-  "file": "115.jpg",
+  "file": "112.jpg",
   "asal": "1001063785",
   "tanggal": "",
   "jam": "",
@@ -921,24 +897,48 @@ window.FOTO = [
   "t": 1400
  },
  {
-  "file": "116.jpg",
-  "asal": "lama-1",
+  "file": "113.jpg",
+  "asal": "1001064166",
   "tanggal": "",
   "jam": "",
-  "l": 1280,
-  "t": 720
- },
- {
-  "file": "117.jpg",
-  "asal": "lama-12",
-  "tanggal": "",
-  "jam": "",
-  "l": 630,
+  "l": 787,
   "t": 1400
  },
  {
+  "file": "114.jpg",
+  "asal": "1001064167",
+  "tanggal": "",
+  "jam": "",
+  "l": 1050,
+  "t": 1400
+ },
+ {
+  "file": "115.jpg",
+  "asal": "1001064169",
+  "tanggal": "",
+  "jam": "",
+  "l": 788,
+  "t": 1400
+ },
+ {
+  "file": "116.jpg",
+  "asal": "1001064170",
+  "tanggal": "",
+  "jam": "",
+  "l": 787,
+  "t": 1400
+ },
+ {
+  "file": "117.jpg",
+  "asal": "1001064179",
+  "tanggal": "",
+  "jam": "",
+  "l": 610,
+  "t": 820
+ },
+ {
   "file": "118.jpg",
-  "asal": "lama-3",
+  "asal": "1001064180",
   "tanggal": "",
   "jam": "",
   "l": 787,
@@ -946,6 +946,222 @@ window.FOTO = [
  },
  {
   "file": "119.jpg",
+  "asal": "1001064181",
+  "tanggal": "",
+  "jam": "",
+  "l": 630,
+  "t": 1400
+ },
+ {
+  "file": "120.jpg",
+  "asal": "1001064183",
+  "tanggal": "",
+  "jam": "",
+  "l": 1400,
+  "t": 788
+ },
+ {
+  "file": "121.jpg",
+  "asal": "1001064184",
+  "tanggal": "",
+  "jam": "",
+  "l": 1280,
+  "t": 960
+ },
+ {
+  "file": "122.jpg",
+  "asal": "1001064185",
+  "tanggal": "",
+  "jam": "",
+  "l": 788,
+  "t": 1400
+ },
+ {
+  "file": "123.jpg",
+  "asal": "1001064186",
+  "tanggal": "",
+  "jam": "",
+  "l": 1400,
+  "t": 1050
+ },
+ {
+  "file": "124.jpg",
+  "asal": "1001064187",
+  "tanggal": "",
+  "jam": "",
+  "l": 1050,
+  "t": 1400
+ },
+ {
+  "file": "125.jpg",
+  "asal": "1001064191",
+  "tanggal": "",
+  "jam": "",
+  "l": 1050,
+  "t": 1400
+ },
+ {
+  "file": "126.jpg",
+  "asal": "1001064192",
+  "tanggal": "",
+  "jam": "",
+  "l": 788,
+  "t": 1400
+ },
+ {
+  "file": "127.jpg",
+  "asal": "1001064193",
+  "tanggal": "",
+  "jam": "",
+  "l": 1050,
+  "t": 1400
+ },
+ {
+  "file": "128.jpg",
+  "asal": "1001064194",
+  "tanggal": "",
+  "jam": "",
+  "l": 787,
+  "t": 1400
+ },
+ {
+  "file": "129.jpg",
+  "asal": "1001064195",
+  "tanggal": "",
+  "jam": "",
+  "l": 1050,
+  "t": 1400
+ },
+ {
+  "file": "130.jpg",
+  "asal": "1001064196",
+  "tanggal": "",
+  "jam": "",
+  "l": 1050,
+  "t": 1400
+ },
+ {
+  "file": "131.jpg",
+  "asal": "1001064197",
+  "tanggal": "",
+  "jam": "",
+  "l": 1050,
+  "t": 1400
+ },
+ {
+  "file": "132.jpg",
+  "asal": "1001064198",
+  "tanggal": "",
+  "jam": "",
+  "l": 1050,
+  "t": 1400
+ },
+ {
+  "file": "133.jpg",
+  "asal": "1001064199",
+  "tanggal": "",
+  "jam": "",
+  "l": 1050,
+  "t": 1400
+ },
+ {
+  "file": "134.jpg",
+  "asal": "1001064200",
+  "tanggal": "",
+  "jam": "",
+  "l": 1050,
+  "t": 1400
+ },
+ {
+  "file": "135.jpg",
+  "asal": "1001064201",
+  "tanggal": "",
+  "jam": "",
+  "l": 1050,
+  "t": 1400
+ },
+ {
+  "file": "136.jpg",
+  "asal": "1001064202",
+  "tanggal": "",
+  "jam": "",
+  "l": 1050,
+  "t": 1400
+ },
+ {
+  "file": "137.jpg",
+  "asal": "1001064203",
+  "tanggal": "",
+  "jam": "",
+  "l": 1400,
+  "t": 933
+ },
+ {
+  "file": "138.jpg",
+  "asal": "1001064205",
+  "tanggal": "",
+  "jam": "",
+  "l": 1050,
+  "t": 1400
+ },
+ {
+  "file": "139.jpg",
+  "asal": "1001064206",
+  "tanggal": "",
+  "jam": "",
+  "l": 1050,
+  "t": 1400
+ },
+ {
+  "file": "140.jpg",
+  "asal": "1001064208",
+  "tanggal": "",
+  "jam": "",
+  "l": 1050,
+  "t": 1400
+ },
+ {
+  "file": "141.jpg",
+  "asal": "1001064209",
+  "tanggal": "",
+  "jam": "",
+  "l": 1050,
+  "t": 1400
+ },
+ {
+  "file": "142.jpg",
+  "asal": "1001064210",
+  "tanggal": "",
+  "jam": "",
+  "l": 1050,
+  "t": 1400
+ },
+ {
+  "file": "143.jpg",
+  "asal": "lama-1",
+  "tanggal": "",
+  "jam": "",
+  "l": 1280,
+  "t": 720
+ },
+ {
+  "file": "144.jpg",
+  "asal": "lama-12",
+  "tanggal": "",
+  "jam": "",
+  "l": 630,
+  "t": 1400
+ },
+ {
+  "file": "145.jpg",
+  "asal": "lama-3",
+  "tanggal": "",
+  "jam": "",
+  "l": 787,
+  "t": 1400
+ },
+ {
+  "file": "146.jpg",
   "asal": "lama-5",
   "tanggal": "",
   "jam": "",
@@ -953,7 +1169,7 @@ window.FOTO = [
   "t": 1400
  },
  {
-  "file": "120.jpg",
+  "file": "147.jpg",
   "asal": "lama-6",
   "tanggal": "",
   "jam": "",
@@ -961,7 +1177,7 @@ window.FOTO = [
   "t": 1400
  },
  {
-  "file": "121.jpg",
+  "file": "148.jpg",
   "asal": "lama-7",
   "tanggal": "",
   "jam": "",
@@ -969,7 +1185,7 @@ window.FOTO = [
   "t": 1400
  },
  {
-  "file": "122.jpg",
+  "file": "149.jpg",
   "asal": "lama-8",
   "tanggal": "",
   "jam": "",
@@ -977,7 +1193,7 @@ window.FOTO = [
   "t": 1400
  },
  {
-  "file": "123.jpg",
+  "file": "150.jpg",
   "asal": "lama-9",
   "tanggal": "",
   "jam": "",
