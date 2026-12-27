@@ -50,7 +50,7 @@ html,body{height:100%;background:#17140f;overflow:hidden}
 @keyframes drop{from{opacity:0;transform:translateY(-6cqh) scale(1.25) rotate(5deg)}to{opacity:1;transform:none}}
 .ph img,.ph .kosong{display:block;width:100%;aspect-ratio:var(--ar);object-fit:cover;background:#d9d3c8}
 .ph .kosong{background:repeating-linear-gradient(135deg,#e2dcd1 0 2cqw,#d8d1c5 2cqw 4cqw)}
-.ph figcaption{font-size:7cqw;line-height:1;padding:1.6cqw 0 2cqw;text-align:center;white-space:nowrap}
+.ph figcaption{font-size:6.4cqw;line-height:.95;padding:1.6cqw 0 2cqw;text-align:center}
 .ph figure::before{content:"";position:absolute;z-index:2;left:50%;top:-2.6cqw;width:17cqw;height:5.4cqw;transform:translateX(-50%) rotate(-3deg);background:var(--tape,#f6c927);opacity:.82}
 
 /* kalender */

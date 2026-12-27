@@ -71,7 +71,7 @@ def main(asal):
         f = f"{i:03d}.jpg"
         bersih = Image.new("RGB", im.size); bersih.paste(im)
         bersih.save(keluar / f, quality=84, progressive=True)
-        hasil.append({"file": f, "tanggal": tg, "jam": jam, "l": im.width, "t": im.height})
+        hasil.append({"file": f, "asal": Path(nama).stem, "tanggal": tg, "jam": jam, "l": im.width, "t": im.height})
         print(f"{f}  {tg or '----------'}  ({sumber})  {nama}")
     (SINI / "foto.js").write_text("// Dibuat otomatis oleh proses_foto.py. Jangan diedit manual.\nwindow.FOTO = " + json.dumps(hasil, indent=1) + ";\n")
 

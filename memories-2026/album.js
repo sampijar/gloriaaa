@@ -11,6 +11,9 @@ const pendek = f => { const t = tgl(f); return `${t.d} ${BLN[t.m-1].slice(0,3)}$
 const panjang = f => { const t = tgl(f); return `${t.d} ${BLN[t.m-1]} ${t.y}`; };
 const ada = F.filter(f => f.tanggal).sort((a, b) => (a.tanggal + (a.jam||"")).localeCompare(b.tanggal + (b.jam||"")));
 const tanpa = F.filter(f => !f.tanggal);
+const cari = asal => F.find(f => f.asal === asal);
+const bab = (I.bab || []).map(b => ({ judul: b.judul, foto: b.foto.map(([a, ket]) => ({ f: cari(a), ket })).filter(x => x.f && !x.f.tanggal) })).filter(b => b.foto.length);
+const dibab = new Set(bab.flatMap(b => b.foto.map(x => x.f))), sisa = tanpa.filter(f => !dibab.has(f));
 
 // kertas sobek: garis tepi acak, lapisan putih mengintip di belakang
 function sobek(warna, sisi, ukuran) {
@@ -29,7 +32,7 @@ function foto(f, i, [x, y, w, h, r], tape, ket) {
 // posisi: x%, y%, lebar maks, tinggi maks, miring
 const SLOT = {
   1: [[50,58,78,50,-2]],
-  2: [[34,44,58,33,-4],[66,74,60,33,3]],
+  2: [[33,42,58,28,-4],[67,77,60,28,3]],
   3: [[28,43,50,27,-4],[72,56,48,29,4],[30,80,52,26,-2]],
   4: [[27,42,44,27,-4],[73,45,44,27,3],[28,78,44,26,3],[73,81,44,26,-3]]
 };
@@ -43,7 +46,7 @@ tambah(`<div class="lid"><h1>Memories <span>of ${I.tahun}</span></h1>
   <div class="jan">Jan<b>↳ Des</b></div><div class="band"></div><div class="emboss">Sam &amp; Glori</div><div class="hint">ketuk untuk buka</div></div>`, 0, "cover");
 
 // 2. sapaan
-const buka = contoh(3)[1] || contoh(1)[0];
+const buka = cari(I.fotoPembuka) || contoh(3)[1] || contoh(1)[0];
 tambah(sobek("#f6c927","atas",9) + `<div class="abs type" style="left:9cqw;top:4.6cqh">JAN - DES</div>
   <div class="abs c write" style="top:15cqh;font-size:19cqw;line-height:.85">${esc(I.sapaan)}\n${esc(I.nama)}.</div>`
   + foto(buka, 0, [50,56,58,36,-2], "#8d7cc9", "")
@@ -74,8 +77,15 @@ if (ada.length) {
     }
   });
 }
-// 5. foto tanpa tanggal di metadata: ditampilkan, tapi tanggalnya tidak dikarang
-for (let s = 0; s < tanpa.length; s += 4) { const isi = tanpa.slice(s, s + 4);
+// 5a. bab bertema
+if (bab.length && !ada.length) tambah(sobek("#e8613c","bawah",34) + `<div class="abs" style="left:9cqw;top:13cqh"><div class="month write" style="font-size:52cqw">${F.length}</div><div style="font-size:15cqw;line-height:.9">foto, dan<br>semuanya kita</div></div>
+  <div class="abs month write" style="left:9cqw;bottom:11cqh;font-size:17cqw;line-height:.95">Kita mulai<br>ya.</div>`, 4200);
+bab.forEach((b, n) => { const s = ["bawah","kiri","atas","kanan"][n % 4];
+  tambah(sobek(WARNA[n % 6], s, { kiri: 13, kanan: 13, atas: 21, bawah: 30 }[s])
+    + `<div class="abs month write" style="left:${s === "kiri" ? 18 : 8}cqw;top:9cqh;font-size:${b.judul.length > 16 ? 14.5 : b.judul.length > 12 || (b.judul.length > 9 && (s === "kiri" || s === "kanan")) ? 16 : 20}cqw">${esc(b.judul)}</div>`
+    + SLOT[Math.min(4, b.foto.length)].map((q, i) => foto(b.foto[i].f, i, q, WARNA[(n + 2 + i) % 6], esc(b.foto[i].ket))).join(""), 4200 + b.foto.length * 900); });
+// 5b. foto tanpa tanggal di metadata: ditampilkan, tapi tanggalnya tidak dikarang
+for (let s = 0; s < sisa.length; s += 4) { const isi = sisa.slice(s, s + 4);
   tambah(sobek("#83b7d9","atas",26) + `<div class="abs month write" style="left:8cqw;top:9cqh;font-size:18cqw">Entah kapan</div><div class="abs type" style="left:9cqw;top:19.5cqh">tapi kita ada di sana</div>`
     + SLOT[isi.length].map((q, i) => foto(isi[i], i, q, WARNA[i])).join(""), 4200 + isi.length * 900); }
 
@@ -87,7 +97,7 @@ if (set.size) { let i = 0;
     return `<div><h3>${b}</h3><div>${"<span></span>".repeat(awal)}${Array.from({length:n},(_,d)=>{ const k = `${I.tahun}-${String(m+1).padStart(2,"0")}-${String(d+1).padStart(2,"0")}`; return set.has(k) ? `<u style="--i:${i++}">${d+1}</u>` : `<span>${d+1}</span>`; }).join("")}</div></div>`; }).join("")}</div>`, 6500); }
 
 // 7. penutup
-const akhir = contoh(3);
+const pilih = (I.fotoPenutup || []).map(cari).filter(Boolean), akhir = pilih.length ? pilih : contoh(3);
 tambah(sobek("#7a9c5b","bawah",26) + `<div class="abs c write" style="top:11cqh;font:700 15cqw/.9 Caveat">${esc(I.penutup)}</div>`
   + (akhir.length ? akhir : [null]).map((f, i, a) => foto(f, i, a.length === 1 ? [50,54,62,38,-3] : [[31,43,48,25,-7],[69,52,48,25,6],[40,68,50,25,-3]][i], WARNA[i], "")).join("")
   + `<div class="abs c write" style="bottom:5cqh;font-size:12cqw">${esc(I.penutupKecil)}</div>`, 7000);
