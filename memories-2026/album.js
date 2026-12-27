@@ -12,7 +12,7 @@ const panjang = f => { const t = tgl(f); return `${t.d} ${BLN[t.m-1]} ${t.y}`; }
 const ada = F.filter(f => f.tanggal).sort((a, b) => (a.tanggal + (a.jam||"")).localeCompare(b.tanggal + (b.jam||"")));
 const tanpa = F.filter(f => !f.tanggal);
 const cari = asal => F.find(f => f.asal === asal);
-const bab = (I.bab || []).map(b => ({ judul: b.judul, foto: b.foto.map(([a, ket]) => ({ f: cari(a), ket })).filter(x => x.f && !x.f.tanggal) })).filter(b => b.foto.length);
+const bab = (I.bab || []).map(b => ({ judul: b.judul, surat: b.surat, foto: b.foto.map(([a, ket]) => ({ f: cari(a), ket })).filter(x => x.f && !x.f.tanggal) })).filter(b => b.foto.length);
 const dibab = new Set(bab.flatMap(b => b.foto.map(x => x.f))), sisa = tanpa.filter(f => !dibab.has(f));
 
 // kertas sobek: garis tepi acak, lapisan putih mengintip di belakang
@@ -26,7 +26,7 @@ function sobek(warna, sisi, ukuran) {
 function foto(f, i, [x, y, w, h, r], tape, ket) {
   const ar = f ? f.l / f.t : .8;
   return `<div class="ph" style="left:${x}%;top:${y}%;--w:${w};--h:${h};--r:${r}deg;--ar:${ar.toFixed(3)};--i:${i};--tape:${tape}"><figure>${
-    f ? `<img src="foto/${esc(f.file)}" alt="Foto Sam dan Glori${f.tanggal ? ", " + panjang(f) : ""}" draggable="false">` : `<div class="kosong"></div>`
+    f ? `<img data-src="foto/${esc(f.file)}" alt="Foto Sam dan Glori${f.tanggal ? ", " + panjang(f) : ""}" draggable="false">` : `<div class="kosong"></div>`
   }<figcaption>${ket !== undefined ? ket : f && f.tanggal ? pendek(f) : "&nbsp;"}</figcaption></figure></div>`;
 }
 // posisi: x%, y%, lebar maks, tinggi maks, miring
@@ -80,7 +80,9 @@ if (ada.length) {
 // 5a. bab bertema
 if (bab.length && !ada.length) tambah(sobek("#e8613c","bawah",34) + `<div class="abs" style="left:9cqw;top:13cqh"><div class="month write" style="font-size:52cqw">${F.length}</div><div style="font-size:15cqw;line-height:.9">foto, dan<br>semuanya kita</div></div>
   <div class="abs month write" style="left:9cqw;bottom:11cqh;font-size:17cqw;line-height:.95">Kita mulai<br>ya.</div>`, 4200);
-bab.forEach((b, n) => { const s = ["bawah","kiri","atas","kanan"][n % 4];
+bab.forEach((b, n) => { if (b.surat) return b.foto.forEach((x, i) => tambah(
+    `<div class="abs month" style="left:8cqw;top:5cqh;font-size:12cqw">${i ? "" : esc(b.judul)}</div>` + foto(x.f, 0, [50, i ? 50 : 55, 92, i ? 84 : 76, i % 2 ? 1 : -1], WARNA[(n + i) % 6], esc(x.ket)), 0, "surat"));
+  const s = ["bawah","kiri","atas","kanan"][n % 4];
   tambah(sobek(WARNA[n % 6], s, { kiri: 13, kanan: 13, atas: 21, bawah: 30 }[s])
     + `<div class="abs month write" style="left:${s === "kiri" ? 18 : 8}cqw;top:9cqh;font-size:${b.judul.length > 16 ? 14.5 : b.judul.length > 11 || (b.judul.length > 9 && (s === "kiri" || s === "kanan")) ? 16 : 20}cqw">${esc(b.judul)}</div>`
     + SLOT[Math.min(4, b.foto.length)].map((q, i) => foto(b.foto[i].f, i, q, WARNA[(n + 2 + i) % 6], esc(b.foto[i].ket))).join(""), 4200 + b.foto.length * 900); });
@@ -102,39 +104,49 @@ tambah(sobek("#7a9c5b","bawah",26) + `<div class="abs c write" style="top:11cqh;
   + (akhir.length ? akhir : [null]).map((f, i, a) => foto(f, i, a.length === 1 ? [50,54,62,38,-3] : [[31,43,48,25,-7],[69,52,48,25,6],[40,68,50,25,-3]][i], WARNA[i], "")).join("")
   + `<div class="abs c write" style="bottom:5cqh;font-size:12cqw">${esc(I.penutupKecil)}</div>`, 7000);
 
-// pemutar
-$("pages").innerHTML = hal.map(h => `<section class="page ${h.cls}">${h.html}</section>`).join("");
-$("bar").innerHTML = hal.slice(1).map(() => "<i><b></b></i>").join("");
-const el = [...document.querySelectorAll(".page")], seg = [...document.querySelectorAll("#bar b")];
-let k = 0, t = 0, jeda = false, tahan = false, last = 0;
-function ke(n, mundur) {
-  if (n < 0 || n >= hal.length) return;
-  const lama = k; k = n; t = 0;
-  el.forEach((e, i) => e.className = "page " + hal[i].cls + (i === k ? " on" + (mundur || lama === 0 || i === 0 ? " back" : "") : ""));
-  el.forEach((e, i) => e.style.zIndex = i === k ? 2 : 1);
-  if (lama !== k) { el[lama].classList.add("under");
-    if (lama === 0 && !mundur) { el[0].classList.add("open"); el[0].style.zIndex = 3; el[0].style.background = "none"; setTimeout(() => k !== 0 && el[0].classList.remove("under"), 900); } }
-  if (k === 0) el[0].style.background = "";
-  $("stage").classList.toggle("at0", k === 0);
-  seg.forEach((b, i) => b.style.width = i < k - 1 ? "100%" : "0");
+// buku: tiap lembar berputar di jilid kiri. HP = satu halaman, layar lebar = dua halaman
+const buku = $("buku"), geser = $("geser"), no = $("no");
+const pel = hal.map((h, i) => { const e = document.createElement("section"); e.className = "page " + h.cls; e.innerHTML = h.html; e.setAttribute("aria-label", "Halaman " + (i + 1)); return e; });
+let dua, lembar = [], pos = 0, maks = 0, gerak = null, seret = null;
+const muat = i => pel[i] && pel[i].querySelectorAll("img[data-src]").forEach(m => { m.src = m.dataset.src; m.removeAttribute("data-src"); });
+function sudut(i, a) { const l = lembar[i]; l.style.transform = `perspective(${buku.offsetHeight * 2.6}px) rotateY(${a}deg)`; l.style.setProperty("--s", Math.sin(-a * Math.PI / 180).toFixed(3)); }
+function tata() {
+  lembar.forEach((l, i) => { l.hidden = Math.abs(i - pos) > 2; if (l.hidden) return; l.style.zIndex = i < pos ? i + 1 : lembar.length - i; sudut(i, i < pos ? -180 : 0); });
+  const per = dua ? 2 : 1, h = pos * per; for (let i = h - 3; i <= h + 5; i++) muat(i);
+  buku.style.setProperty("--x", !dua ? 0 : pos === 0 ? "-50%" : pos === maks ? "50%" : 0);
+  geser.max = maks; geser.value = pos; no.textContent = pos === 0 ? "Sampul" : `${Math.min(dua ? h : h + 1, hal.length)} / ${hal.length}`;
+  $("prev").disabled = pos === 0; $("next").disabled = pos === maks;
 }
-function maju() { if (k === 0) lagu(true); k === hal.length - 1 ? ke(0, true) : ke(k + 1); }
-function putar(now) {
-  const dt = Math.min(now - last, 100); last = now;
-  if (k > 0 && !jeda && !tahan) { t += dt; seg[k-1].style.width = Math.min(100, t / hal[k].ms * 100) + "%"; if (t >= hal[k].ms && k < hal.length - 1) ke(k + 1); }
-  requestAnimationFrame(putar);
+function jilid() {
+  const baru = innerWidth >= 820 && innerWidth > innerHeight; if (baru === dua) return tata();
+  const h = pos * (dua ? 2 : 1); dua = baru; document.body.classList.toggle("dua", dua); buku.innerHTML = ""; lembar = [];
+  for (let i = 0; i < pel.length; i += dua ? 2 : 1) { const l = document.createElement("div"); l.className = "leaf";
+    const d = document.createElement("div"), b = document.createElement("div"); d.className = "muka"; b.className = "muka balik"; d.append(pel[i]); if (dua && pel[i + 1]) b.append(pel[i + 1]);
+    l.append(d, b); buku.append(l); lembar.push(l); }
+  maks = dua ? lembar.length : lembar.length - 1; pos = Math.min(maks, dua ? Math.ceil(h / 2) : h); tata();
 }
-// tahan = jeda sebentar, ketuk = pindah
-[["prev", () => ke(k - 1, true)], ["next", maju]].forEach(([id, fn]) => { let mulai = 0;
-  $(id).addEventListener("pointerdown", () => { mulai = performance.now(); tahan = true; });
-  $(id).addEventListener("click", e => { if (e.detail && performance.now() - mulai > 350) return; fn(); });
-  $(id).addEventListener("contextmenu", e => e.preventDefault()); });
-["pointerup","pointercancel"].forEach(e => addEventListener(e, () => tahan = false));
-addEventListener("keydown", e => { if (e.key === "ArrowRight") maju(); if (e.key === "ArrowLeft") ke(k - 1, true); });
-$("pause").onclick = () => { jeda = !jeda; $("pause").textContent = jeda ? "▶" : "II"; $("pause").setAttribute("aria-label", jeda ? "Lanjut" : "Jeda"); };
-let au; function lagu(on) { if (!au) return; on ? au.play().catch(() => {}) : au.pause(); }
-if (I.lagu) { au = new Audio(I.lagu); au.loop = true; $("snd").hidden = false;
-  $("snd").onclick = () => lagu(au.paused);
+function tuntas() { if (!gerak) return; cancelAnimationFrame(gerak.id); pos = gerak.akhir; gerak = null; tata(); }
+function putar(i, dari, ke, akhir) {
+  const mulai = performance.now(), lama = matchMedia("(prefers-reduced-motion:reduce)").matches ? 1 : 180 + 520 * Math.abs(ke - dari) / 180;
+  lembar[i].hidden = false; lembar[i].style.zIndex = lembar.length + 5;
+  gerak = { akhir }; const f = t => { const p = Math.min(1, Math.max(0, (t - mulai) / lama)), e = p < .5 ? 2 * p * p : 1 - (2 - 2 * p) ** 2 / 2;
+    sudut(i, dari + (ke - dari) * e); if (p < 1) gerak.id = requestAnimationFrame(f); else tuntas(); }; gerak.id = requestAnimationFrame(f);
+}
+function balik(arah) { tuntas(); if (arah > 0 ? pos >= maks : pos <= 0) return; lagu(); arah > 0 ? putar(pos, 0, -180, pos + 1) : putar(pos - 1, -180, 0, pos - 1); }
+const meja = $("meja");
+meja.addEventListener("pointerdown", e => { if (!e.isPrimary) { if (seret && seret.arah) tata(); seret = null; return; } tuntas(); seret = { x: e.clientX, y: e.clientY, t: performance.now(), arah: 0, p: 0 }; });
+addEventListener("pointermove", e => { if (!seret || !e.isPrimary) return; const dx = e.clientX - seret.x;
+  if (!seret.arah) { if (Math.abs(dx) < 9) return; const a = dx < 0 ? 1 : -1; if (a > 0 ? pos >= maks : pos <= 0) return; seret.arah = a; seret.i = a > 0 ? pos : pos - 1; lembar[seret.i].style.zIndex = lembar.length + 5; }
+  seret.p = Math.min(1, Math.max(0, -dx * seret.arah / (buku.offsetWidth * (dua ? 1.6 : .95)))); sudut(seret.i, seret.arah > 0 ? -180 * seret.p : -180 + 180 * seret.p); });
+const lepas = batal => e => { const s = seret; seret = null; if (!s) return;
+  if (s.arah) { const jadi = !batal && (s.p > .28 || (s.p > .06 && performance.now() - s.t < 320)), kini = s.arah > 0 ? -180 * s.p : -180 + 180 * s.p; if (jadi) lagu(); const target = (s.arah > 0) === jadi ? -180 : 0; putar(s.i, kini, target, jadi ? pos + s.arah : pos); }
+  else if (!batal && Math.hypot(e.clientX - s.x, e.clientY - s.y) < 9) balik(e.clientX < innerWidth * (dua ? .5 : .35) ? -1 : 1); };
+addEventListener("pointerup", lepas(false)); addEventListener("pointercancel", lepas(true));
+addEventListener("keydown", e => { if (e.target === geser) return; if (e.key === "ArrowRight") balik(1); if (e.key === "ArrowLeft") balik(-1); });
+$("prev").onclick = () => balik(-1); $("next").onclick = () => balik(1);
+geser.oninput = () => { tuntas(); pos = +geser.value; tata(); };
+let au, sudah; function lagu() { if (au && !sudah) { sudah = true; au.play().catch(() => {}); } }
+if (I.lagu) { au = new Audio(I.lagu); au.loop = true; $("snd").hidden = false; $("snd").onclick = () => { sudah = true; au.paused ? au.play().catch(() => {}) : au.pause(); };
   au.onplay = au.onpause = () => { $("snd").style.opacity = au.paused ? .45 : 1; $("snd").setAttribute("aria-label", au.paused ? "Nyalakan lagu" : "Matikan lagu"); }; }
-ke(0, true); requestAnimationFrame(n => { last = n; putar(n); });
+addEventListener("resize", () => { tuntas(); seret = null; jilid(); }); jilid();
 })();

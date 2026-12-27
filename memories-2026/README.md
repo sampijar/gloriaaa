@@ -1,6 +1,6 @@
 # Memories of 2026 · Sam & Glori
 
-Album recap akhir tahun. Ketuk kanan untuk maju, kiri untuk mundur, tahan untuk jeda.
+Buku recap akhir tahun. Geser atau ketuk untuk membalik halaman, maju maupun mundur.
 
 - **Teks dan lagu:** `isi.js`
 - **Foto:** `python3 proses_foto.py /folder/foto-asli`. Tanggal dibaca dari metadata,

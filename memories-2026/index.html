@@ -8,16 +8,14 @@
 <link rel="stylesheet" href="gaya.css">
 </head>
 <body>
-<main id="stage" aria-label="Album kenangan">
-  <div id="pages"></div>
-  <div id="bar" aria-hidden="true"></div>
-  <button id="prev" class="nav" aria-label="Halaman sebelumnya"></button>
-  <button id="next" class="nav" aria-label="Halaman berikutnya"></button>
-  <div id="tools">
-    <button id="snd" hidden aria-label="Nyalakan lagu">♪</button>
-    <button id="pause" aria-label="Jeda">II</button>
-  </div>
-</main>
+<main id="meja" aria-label="Buku kenangan"><div id="buku"></div></main>
+<nav id="kendali" aria-label="Kendali buku">
+  <button id="prev" aria-label="Halaman sebelumnya">‹</button>
+  <input id="geser" type="range" min="0" value="0" aria-label="Lompat ke halaman">
+  <span id="no" aria-live="polite"></span>
+  <button id="next" aria-label="Halaman berikutnya">›</button>
+  <button id="snd" hidden aria-label="Nyalakan lagu">♪</button>
+</nav>
 <script src="isi.js"></script>
 <script src="foto.js"></script>
 <script src="album.js"></script>
