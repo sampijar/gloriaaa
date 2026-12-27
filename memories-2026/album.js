@@ -84,7 +84,7 @@ bab.forEach((b, n) => { if (b.surat) return b.foto.forEach((x, i) => tambah(
     `<div class="abs month" style="left:8cqw;top:5cqh;font-size:12cqw">${i ? "" : esc(b.judul)}</div>` + foto(x.f, 0, [50, i ? 50 : 55, 92, i ? 84 : 76, i % 2 ? 1 : -1], WARNA[(n + i) % 6], esc(x.ket)), 0, "surat"));
   const s = ["bawah","kiri","atas","kanan"][n % 4];
   tambah(sobek(WARNA[n % 6], s, { kiri: 13, kanan: 13, atas: 21, bawah: 30 }[s])
-    + `<div class="abs month write" style="left:${s === "kiri" ? 18 : 8}cqw;top:9cqh;font-size:${b.judul.length > 16 ? 14.5 : b.judul.length > 11 || (b.judul.length > 9 && (s === "kiri" || s === "kanan")) ? 16 : 20}cqw">${esc(b.judul)}</div>`
+    + `<div class="abs month write" style="left:${s === "kiri" ? 18 : 8}cqw;top:9cqh;font-size:${s === "kiri" && b.judul.length > 12 ? 13.5 : b.judul.length > 16 ? 14.5 : b.judul.length > 11 || (b.judul.length > 9 && (s === "kiri" || s === "kanan")) ? 16 : 20}cqw">${esc(b.judul)}</div>`
     + SLOT[Math.min(4, b.foto.length)].map((q, i) => foto(b.foto[i].f, i, q, WARNA[(n + 2 + i) % 6], esc(b.foto[i].ket))).join(""), 4200 + b.foto.length * 900); });
 // 5b. foto tanpa tanggal di metadata: ditampilkan, tapi tanggalnya tidak dikarang
 for (let s = 0; s < sisa.length; s += 4) { const isi = sisa.slice(s, s + 4);
