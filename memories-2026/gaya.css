@@ -61,6 +61,14 @@ body.dua{--h:min(100dvh - 84px,900px);--w:min(48vw,var(--h)*.6)}
 .cal u{text-decoration:none;color:#fff;background:#d8402b;border-radius:48% 52% 55% 45%}
 
 .surat .ph figcaption{font-size:5.6cqw;padding:1cqw 0 1.4cqw}
+@font-face{font-family:Caveat;src:url(font/caveat400.woff2);font-weight:400;font-display:block}
+/* surat penutup */
+.suratku{background:#fbf6ea}
+.suratku::before{content:"";position:absolute;left:7.5cqw;top:0;bottom:0;width:.4cqw;background:#e8613c66;z-index:1}
+.kertas{left:11.5cqw;right:6cqw;top:8cqw;font:400 5.9cqw/1.18 Caveat,cursive}
+.kertas h2{font:700 11.5cqw/.95 Caveat,cursive;margin-bottom:6cqw}
+.kertas p{margin-bottom:3.4cqw}
+.ttd .kertas p:last-child{font:700 9cqw/1 Caveat,cursive;margin-top:6cqw}
 /* kontrol */
 #kendali{position:fixed;left:0;right:0;bottom:0;height:60px;padding:0 12px 6px;display:flex;align-items:center;justify-content:center;gap:8px;color:#f5f1ea;font:14px Elite,serif}
 #kendali button{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:#fff2;color:inherit;font:20px/1 Elite,serif;touch-action:manipulation}

@@ -52,6 +52,9 @@ window.ISI = {
     { judul: "Glori, lanjut", foto: [["1001064419", "senyum"], ["1001064414", "miring dikit"], ["1001064425", "sini lihat"]] },
     { judul: "Glori, lagi", foto: [["1001064407", "manyun lagi"], ["1001064399", "kedip"], ["1001064392", "topang dagu lagi"], ["1001064390", "minum dulu"]] },
     { judul: "Glori, cantik", foto: [["1001064380", "serba hitam"], ["1001064379", "kemeja hijau"], ["1001064373", "melamun"], ["1001064382", "harap tenang"]] },
+    { judul: "Glori, denim", foto: [["1001069599", "kacamata dulu"], ["1001069598", "jangan dipakai!"], ["1001069596", "kursi pijat"], ["1001069597", "dari bawah"]] },
+    { judul: "Glori ngantor", foto: [["1001069592", "cermin kantor"], ["1001069594", "pegang dahi"], ["1001069593", "muka datar"], ["1001069595", "serius"]] },
+    { judul: "Muka Glori", foto: [["1001069586", "melet miring"], ["1001069585", "manyun maksimal"], ["1001069587", "senyum"], ["1001069584", "nyengir"]] },
     { judul: "Edisi spesial", foto: [["1001064386", "Glori kecil"], ["1001064402", "malam"], ["1001064290", "senyum lagi"], ["1001064282", "dari bawah"]] },
     { judul: "Video call", foto: [["1000912696", "merem"], ["1000853955", "pakai helm"], ["1001064394", "nguap"]] },
     { judul: "Anak kantor", foto: [["1001064295", "depan kantor"], ["1001064294", "di kantor"], ["1001064300", "sandar tangan"], ["1001064291", "pencet hidung"]] },
@@ -104,7 +107,8 @@ window.ISI = {
     { judul: "Natal lagi", foto: [["1001064285", "pohon tiga"], ["1001064284", "di panggung"], ["1001064279", "pencuci mulut"], ["1001064374", "pohon empat"]] },
     { judul: "Ke rumah opung", foto: [["1001055021", "kenalin, calon istri"]] },
     { judul: "Kalau nanti...", foto: [["1001064339", "amin"], ["1001064347", "amin lagi"]] },
-    { judul: "Calon istri", foto: [["1001055230", "cincin!"], ["1001055224", "cincinnya"], ["1001055219", "cium"]] }
+    { judul: "Calon istri", foto: [["1001055230", "cincin!"], ["1001055224", "cincinnya"], ["1001055219", "cium"]] },
+    { judul: "Tahun baru!", foto: [["1001069588", "23:58"], ["1001069589", "nguap dulu"], ["1001069590", "00:00"], ["1001069591", "halo, 2027"]] }
   ],
   // Opsional, taruh file lagu di folder ini lalu tulis namanya. Contoh: "lagu.mp3"
   lagu: ""

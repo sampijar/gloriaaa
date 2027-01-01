@@ -104,6 +104,11 @@ tambah(sobek("#7a9c5b","bawah",26) + `<div class="abs c write" style="top:11cqh;
   + (akhir.length ? akhir : [null]).map((f, i, a) => foto(f, i, a.length === 1 ? [50,54,62,38,-3] : [[31,43,48,25,-7],[69,52,48,25,6],[40,68,50,25,-3]][i], WARNA[i], "")).join("")
   + `<div class="abs c write" style="bottom:5cqh;font-size:12cqw">${esc(I.penutupKecil)}</div>`, 7000);
 
+// 8. surat penutup dari Sam, halaman terakhir buku
+const S = window.SURAT;
+if (S) { const hl = S.teks.split(/\n-{3,}\n/);
+  hl.forEach((h, i) => tambah(`<div class="abs kertas">${i ? "" : `<h2>${esc(S.judul)}</h2>`}${h.trim().split(/\n\s*\n/).map(p => `<p>${esc(p).replace(/\n/g, "<br>")}</p>`).join("")}</div>`, 0, "suratku" + (i === hl.length - 1 ? " ttd" : ""))); }
+
 // buku: tiap lembar berputar di jilid kiri. HP = satu halaman, layar lebar = dua halaman
 const buku = $("buku"), geser = $("geser"), no = $("no");
 const pel = hal.map((h, i) => { const e = document.createElement("section"); e.className = "page " + h.cls; e.innerHTML = h.html; e.setAttribute("aria-label", "Halaman " + (i + 1)); return e; });
